@@ -212,6 +212,17 @@ ressources: [
    ─────────────────────────────────────────────────────────────────── */
 publications: [
   {
+    annee: "2026",
+    type: "article",
+    auteurs: "Lecointre-Erickson, D., Adil, S., Khan, L., Agbokanzo, K. S., Bassily, M., & Méatchi, S.",
+    titre: { fr: "Human-centric experience in phygital retail: a sentiment-based comparison of hybrid and traditional touchpoints",
+             en: "Human-centric experience in phygital retail: a sentiment-based comparison of hybrid and traditional touchpoints" },
+    support: { fr: "Journal of Services Marketing, publication en ligne anticipée",
+               en: "Journal of Services Marketing, advance online publication" },
+    doi: "10.1108/JSM-09-2025-0708",
+    lien: ""
+  },
+  {
     annee: "2025",
     type: "ouvrage",
     auteurs: "Meatchi, S.",

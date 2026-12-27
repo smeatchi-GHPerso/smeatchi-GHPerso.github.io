@@ -241,3 +241,21 @@ footer a{color:#c9d6e8}
   section{padding:16px 0;page-break-inside:avoid}
   .carte,.res{box-shadow:none;border:1px solid #ccc}
 }
+
+/* ── Projets ── */
+.projet{background:var(--blanc);border:1px solid var(--ligne);border-top:3px solid var(--or-clair);
+  border-radius:var(--r);padding:26px 28px;margin-bottom:20px}
+section:nth-of-type(even) .projet{background:var(--creme)}
+.projet .meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.projet h3{font-size:20px;line-height:1.35;margin-bottom:8px}
+.projet .aut{font-size:14px;color:var(--encre);margin-bottom:8px}
+.projet p{color:var(--gris);font-size:14.7px;margin:0}
+.projet h4{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+  color:var(--gris-clair);margin:22px 0 4px}
+.mats{list-style:none;margin:0;padding:0}
+.mat{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;
+  border-bottom:1px solid var(--ligne)}
+.mat:last-child{border-bottom:none}
+.mat b{display:block;font-size:14.5px}
+.mat span{font-size:13.4px;color:var(--gris)}
+@media (max-width:640px){.mat{flex-direction:column;align-items:flex-start}.projet{padding:20px}}

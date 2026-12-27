@@ -15,6 +15,7 @@ var UI = {
   navEnseignements:{ fr: "Enseignements", en: "Teaching" },
   navRessources:   { fr: "Ressources", en: "Resources" },
   navPublications: { fr: "Publications", en: "Publications" },
+  navProjets:      { fr: "Projets", en: "Projects" },
   navContact:      { fr: "Contact", en: "Contact" },
   heroSur:         { fr: "Enseignant-chercheur", en: "Faculty Researcher" },
   heroBtn1:        { fr: "Ressources pédagogiques", en: "Teaching resources" },
@@ -40,6 +41,12 @@ var UI = {
   kickPub:         { fr: "Travaux publiés", en: "Published work" },
   titrePub:        { fr: "Publications", en: "Publications" },
   sousPub:         { fr: "Ouvrages, articles et communications.", en: "Books, articles and conference papers." },
+  kickProj:        { fr: "Recherche ouverte", en: "Open research" },
+  titreProj:       { fr: "Projets", en: "Projects" },
+  sousProj:        { fr: "Projets de recherche, avec le code et les données qui les accompagnent.",
+                     en: "Research projects, with the code and data that go with them." },
+  aucunProj:       { fr: "Projets à compléter.", en: "Projects to be added." },
+  materiels:       { fr: "Matériels", en: "Materials" },
   kickContact:     { fr: "Échanger", en: "Get in touch" },
   titreContact:    { fr: "Contact", en: "Contact" },
   contactTexte:    { fr: "Je suis ouvert aux collaborations de recherche, aux interventions en formation initiale ou continue, et aux échanges avec les professionnels du secteur sur les usages concrets de la tarification algorithmique. Les enseignants qui souhaitent réutiliser les outils de ce site peuvent me contacter pour obtenir les corrigés et les jeux de données d'évaluation.",
@@ -223,6 +230,34 @@ function rendrePublications() {
   }).join("");
 }
 
+/* ── Projets ── */
+function rendreProjets() {
+  var p = S.projets || [];
+  if (!el("listeProj")) return;
+  if (!p.length) { el("listeProj").innerHTML = '<div class="vide">' + t("aucunProj") + "</div>"; return; }
+  el("listeProj").innerHTML = p.map(function (x) {
+    var meta = "";
+    if (!vide(tr(x.statut)))  meta += '<span class="etiq">' + esc(tr(x.statut)) + "</span>";
+    if (!vide(tr(x.support))) meta += '<span class="etiq douce">' + esc(tr(x.support)) + "</span>";
+    var mots = (x.mots || []).map(function (m) { return '<span class="puce">' + esc(m) + "</span>"; }).join("");
+    var mats = (x.materiels || []).map(function (m) {
+      var prive = m.acces === "prive" || vide(m.fichier);
+      var lien = esc(m.fichier || "#");
+      var action;
+      if (prive) action = '<a class="btn btn-ligne btn-sm" href="#contact">' + t("surDemande") + "</a>";
+      else if ((m.type || "") === "lien") action = '<a class="btn btn-plein btn-sm" href="' + lien + '" target="_blank" rel="noopener">' + t("consulter") + " ↗</a>";
+      else action = '<a class="btn btn-plein btn-sm" href="' + lien + '" download>' + t("telecharger") + " ↓</a>";
+      return '<li class="mat"><div><b>' + esc(tr(m.titre)) + "</b><span>" + esc(tr(m.description)) + "</span></div>" + action + "</li>";
+    }).join("");
+    return '<article class="projet" id="proj-' + esc(x.id || "") + '"><div class="meta">' + meta + "</div><h3>" +
+      esc(tr(x.titre)) + "</h3>" +
+      (vide(x.auteurs) ? "" : '<div class="aut">' + esc(x.auteurs) + "</div>") +
+      "<p>" + esc(tr(x.resume)) + "</p>" +
+      (mots ? '<div class="puces">' + mots + "</div>" : "") +
+      (mats ? '<h4>' + t("materiels") + '</h4><ul class="mats">' + mats + "</ul>" : "") + "</article>";
+  }).join("");
+}
+
 /* ── Contact & pied ── */
 function rendreContact() {
   var l = (S.profil && S.profil.liens) || {};
@@ -258,7 +293,7 @@ function setLang(code) {
 }
 function toutRendre() {
   rendreTextesUI(); rendreProfil(); rendreAxes(); rendreCours();
-  rendreFiltres(); rendreRessources(); rendrePublications(); rendreContact();
+  rendreFiltres(); rendreRessources(); rendrePublications(); rendreProjets(); rendreContact();
 }
 
 /* ───────────── Interactions ───────────── */
@@ -295,7 +330,7 @@ function init() {
 
   /* Surlignage de la section courante dans le menu (ignoré si non pris en charge) */
   if (typeof IntersectionObserver === "undefined") return;
-  var sections = ["apropos", "recherche", "enseignements", "ressources", "publications", "contact"];
+  var sections = ["apropos", "recherche", "enseignements", "ressources", "publications", "projets", "contact"];
   var obs = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;

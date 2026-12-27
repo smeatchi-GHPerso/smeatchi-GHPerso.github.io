@@ -247,7 +247,47 @@ publications: [
   }
 ],
 
-/* ───────────────────────── 6. PIED DE PAGE ───────────────────────── */
+/* ─────────────────────────── 6. PROJETS ───────────────────────────
+   Un bloc par projet de recherche. Dans « materiels » :
+     fichier   chemin depuis la racine du site, ex. "fichiers/mon-code.zip"
+     acces     "prive" pour afficher « Sur demande » au lieu d'un téléchargement
+   ─────────────────────────────────────────────────────────────────── */
+projets: [
+  {
+    id: "2a-ia-restauration",
+    titre: { fr: "Déléguer ses décisions de consommation à l'IA : comprendre les déterminants du recours à l'IA agentique en restauration",
+             en: "Delegating consumption decisions to AI: understanding the determinants of reliance on agentic AI in restaurants" },
+    auteurs: "",
+    statut: { fr: "Article accepté", en: "Accepted article" },
+    support: { fr: "Systèmes d'Information et Management — à paraître",
+               en: "Systèmes d'Information et Management — forthcoming" },
+    resume: {
+      fr: "À quelles conditions les consommateurs acceptent-ils de confier leurs recherches, leurs choix et leurs réservations de restaurant à des agents et assistants IA ? L'étude prend UTAUT2 comme cadre de comparaison et s'appuie sur une enquête à stimulus standardisé auprès de 1 217 consommateurs français. Les données sont analysées par équations structurelles PLS-PM, complétées par une estimation bayésienne.",
+      en: "Under which conditions do consumers agree to entrust their restaurant searches, choices and bookings to AI assistants and agents? The study uses UTAUT2 as a comparison framework and draws on a standardized-stimulus survey of 1,217 French consumers. The data are analysed with PLS-PM structural equation modelling, complemented by Bayesian estimation."
+    },
+    mots: ["IA agentique", "délégation", "UTAUT2", "PLS-PM", "bayésien", "restauration"],
+    materiels: [
+      {
+        titre: { fr: "Code Python des analyses", en: "Python analysis code" },
+        description: { fr: "PLS-PM, tests de modération et estimation bayésienne (NumPy, SciPy, statsmodels, PyMC).",
+                       en: "PLS-PM, moderation tests and Bayesian estimation (NumPy, SciPy, statsmodels, PyMC)." },
+        type: "zip",
+        fichier: "",
+        acces: "prive"
+      },
+      {
+        titre: { fr: "Données de l'enquête", en: "Survey data" },
+        description: { fr: "Réponses codées des 1 217 répondants (fichier Excel), communiquées sur demande motivée.",
+                       en: "Coded responses from the 1,217 respondents (Excel file), shared upon reasoned request." },
+        type: "xlsx",
+        fichier: "",
+        acces: "prive"
+      }
+    ]
+  }
+],
+
+/* ───────────────────────── 7. PIED DE PAGE ───────────────────────── */
 pied: {
   mentions: {
     fr: "Les outils diffusés sur ce site sont mis à disposition à des fins pédagogiques. Les données qu'ils contiennent sont simulées et ne décrivent aucun établissement réel.",

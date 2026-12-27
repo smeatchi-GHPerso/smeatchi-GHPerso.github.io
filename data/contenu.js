@@ -208,41 +208,51 @@ ressources: [
 ],
 
 /* ────────────────────────── 5. PUBLICATIONS ──────────────────────────
-   Blocs à remplacer par vos références réelles.
    type : ouvrage · article · chapitre · communication · rapport
    ─────────────────────────────────────────────────────────────────── */
 publications: [
   {
-    annee: "",
+    annee: "2025",
     type: "ouvrage",
     auteurs: "Meatchi, S.",
-    titre: { fr: "Le revenue management à l'ère de l'intelligence artificielle",
-             en: "Revenue Management in the Age of Artificial Intelligence" },
-    support: { fr: "Ouvrage — année et éditeur à compléter",
-               en: "Book — year and publisher to be completed" },
+    titre: { fr: "Revenue Management in the Age of Artificial Intelligence: Towards Ethical and Responsible Price Management in Air Transport, Tourism and Hospitality",
+             en: "Revenue Management in the Age of Artificial Intelligence: Towards Ethical and Responsible Price Management in Air Transport, Tourism and Hospitality" },
+    support: { fr: "ISTE / Wiley, collection Tourism and Mobility Systems, vol. 13. ISBN 978-1-83669-019-1",
+               en: "ISTE / Wiley, Tourism and Mobility Systems Set, vol. 13. ISBN 978-1-83669-019-1" },
     doi: "",
     lien: ""
   },
   {
-    annee: "",
+    annee: "2021",
     type: "article",
-    auteurs: "À compléter",
-    titre: { fr: "Titre de l'article — à remplacer",
-             en: "Article title — to be replaced" },
-    support: { fr: "Nom de la revue, volume(numéro), pages",
-               en: "Journal name, volume(issue), pages" },
-    doi: "",
+    auteurs: "Meatchi, S., Camus, S., & Lecointre-Erickson, D.",
+    titre: { fr: "Perceived unfairness of revenue management pricing: developing a measurement scale in the context of hospitality",
+             en: "Perceived unfairness of revenue management pricing: developing a measurement scale in the context of hospitality" },
+    support: { fr: "International Journal of Contemporary Hospitality Management, 33(10), 3157-3176",
+               en: "International Journal of Contemporary Hospitality Management, 33(10), 3157-3176" },
+    doi: "10.1108/IJCHM-11-2020-1344",
     lien: ""
   },
   {
-    annee: "",
-    type: "communication",
-    auteurs: "À compléter",
-    titre: { fr: "Titre de la communication — à remplacer",
-             en: "Conference paper title — to be replaced" },
-    support: { fr: "Nom du colloque, ville, pays",
-               en: "Conference name, city, country" },
-    doi: "",
+    annee: "2020",
+    type: "article",
+    auteurs: "Méatchi, S., & Camus, S.",
+    titre: { fr: "Revenue management pricing in the hotel sector: Reducing perceived unfairness to encourage willingness to pay",
+             en: "Revenue management pricing in the hotel sector: Reducing perceived unfairness to encourage willingness to pay" },
+    support: { fr: "Recherche et Applications en Marketing (English Edition), 35(3), 102-123",
+               en: "Recherche et Applications en Marketing (English Edition), 35(3), 102-123" },
+    doi: "10.1177/2051570720954760",
+    lien: ""
+  },
+  {
+    annee: "2018",
+    type: "article",
+    auteurs: "Méatchi, S., & Camus, S.",
+    titre: { fr: "L'injustice perçue à l'égard de la tarification par le revenue management : une analyse de ses manifestations affectives",
+             en: "Perceived unfairness of revenue management pricing: an analysis of its affective manifestations" },
+    support: { fr: "Management & Avenir, n° 99, 143-164",
+               en: "Management & Avenir, no. 99, 143-164 (in French)" },
+    doi: "10.3917/mav.099.0143",
     lien: ""
   }
 ],
